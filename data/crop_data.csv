@@ -1,0 +1,7 @@
+crop,group,yield_t_per_feddan,price_egp_per_t,cost_egp_per_feddan,water_m3_per_feddan,risk_egp_per_feddan
+wheat,cereal,2.8,11000,18000,4200,2560
+maize,cereal,3.6,9000,16500,5500,3975
+rice,cereal,4.0,12000,24000,9500,6000
+clover,legume,22.0,1600,17000,3500,3640
+tomato,vegetable,20.0,5500,65000,6000,27000
+potato,vegetable,14.0,7500,55000,5000,27500
