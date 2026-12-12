@@ -8,15 +8,15 @@ A linear program that decides how many feddans of each of five crops to plant wh
 
 ## The result
 
-At a risk weight of 0.5:
+At a risk weight of 0.5, `python -m src.results_table` prints this block:
 
 | crop | feddans | profit per feddan (EGP) | profit (EGP) |
 | --- | --- | --- | --- |
-| tomato | 15 | 45,000 | 675,000 |
-| potato | 15 | 50,000 | 750,000 |
 | wheat | 8 | 12,800 | 102,400 |
 | rice | 7 | 24,000 | 168,000 |
 | clover | 5 | 18,200 | 91,000 |
+| tomato | 15 | 45,000 | 675,000 |
+| potato | 15 | 50,000 | 750,000 |
 
 | | used | limit |
 | --- | --- | --- |
@@ -24,11 +24,15 @@ At a risk weight of 0.5:
 | budget | 2,197,000 EGP | 2,400,000 |
 | water | 282,600 m3 | 320,000 |
 
-Expected profit 1,786,400 EGP. Risk carried 898,180 EGP. Land is the limit that binds: every feddan is planted, the budget and the water are not used up.
+Expected profit 1,786,400 EGP. Risk carried 898,180 EGP. Binding limit: land.
+
+Land is the limit that binds: every feddan is planted, and the budget and the water are not used up.
 
 ## What the risk weight does
 
 ![Profit against risk as the weight rises](figures/tradeoff.svg)
+
+The same command prints the whole table:
 
 | risk weight | profit (EGP) | risk (EGP) | plan |
 | --- | --- | --- | --- |
@@ -40,13 +44,16 @@ Expected profit 1,786,400 EGP. Risk carried 898,180 EGP. Land is the limit that 
 | 2 | 926,200 | 212,780 | wheat 8, maize 12, rice 15, clover 15 |
 | 3 | 904,500 | 202,875 | wheat 15, maize 5, rice 15, clover 15 |
 
-Two things come out of that table. The plan barely moves between a weight of 0 and 1, because the 15 feddan rotation cap already holds the two vegetable crops down: below a weight of about 1.2 the caps, not the risk weight, are what control the risk. Past that weight the vegetables stop paying for the risk they carry, and the plan moves to rice, clover, maize and wheat: 48% less profit and 76% less risk. A farmer who cannot absorb a bad year should be in the second plan, not the first.
+From the 0.5 plan to the 1.5 plan: 48% less profit and 76% less risk.
+
+Two things come out of that table. The plan barely moves between a weight of 0 and 1, because the 15 feddan rotation cap already holds the two vegetable crops down: below a weight of about 1.2 the caps, not the risk weight, are what control the risk. Past that weight the vegetables stop paying for the risk they carry, and the plan moves to rice, clover, maize and wheat, at the cost the last line of the block states. A farmer who cannot absorb a bad year should be in the second plan, not the first.
 
 ## Run it
 
 ```bash
 python -m pip install -r requirements.txt
 python -m src.optimise                       # solve at the default weight and print the plan
+python -m src.results_table                   # print the results block above, exactly as it appears
 python -m unittest discover -s tests -t .    # 13 checks
 python -m src.make_figures                   # redraw the two figures (standard library only)
 ```
